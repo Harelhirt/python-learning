@@ -25,8 +25,17 @@ class RaceTurtle:
             self.body.right(45)
         self.body.write("  " + self.name + " WINS! 🏆", font=("Arial", 14, "bold"))
     def celebrate2(self):
-        self.body.shapesize(5)
-        self.body.color("orange")
+        colours = ["red", "orange", "yellow", "green", "blue", "purple", "pink"]
+        self.body.shapesize(2)
+        colour_index = 0
+
+        def change_colour():
+            nonlocal colour_index
+            self.body.color(colours[colour_index])
+            colour_index = (colour_index + 1) % len(colours)
+            turtle.ontimer(change_colour, 200)
+
+        change_colour()
 
 def draw_finish():
     pen = turtle.Turtle()
