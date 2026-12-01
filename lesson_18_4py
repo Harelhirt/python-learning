@@ -1,0 +1,23 @@
+import cv2
+
+def brighter(frame, amount):
+    return cv2.convertScaleAbs(frame, alpha=1, beta=amount)
+
+
+camera = cv2.VideoCapture(0)
+
+while True:
+    ok, frame = camera.read()
+    if not ok:
+        print("No camera picture. Stop your Zoom video first!")
+        break
+    frame = cv2.flip(frame, 1)
+
+    result = brighter(frame, -80)
+    cv2.imshow("Brightness", result)
+
+    if cv2.waitKey(1) == ord("q"):
+        break
+
+camera.release()
+cv2.destroyAllWindows()
